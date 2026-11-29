@@ -24,23 +24,31 @@ Supports **MySQL, PostgreSQL, Oracle, SQL Server, SQLite, and MongoDB**, with bo
 
 ---
 
-## Quick Start (Run Locally)
+## Quick Start (Run Locally via CMD)
 
-### Option 1: Simple Windows CMD Command (Recommended)
-Open **Command Prompt (`cmd`)** in this project folder and run:
+### Fresh Setup (Clone, Install & Run)
+1. **Clone the repository and open the folder:**
+   ```bat
+   git clone https://github.com/Shubhamaury1/Multiple-Database-Compare-Tools-.git
+   cd Multiple-Database-Compare-Tools-
+   ```
+2. **Create virtual environment & install packages:**
+   ```bat
+   python -m venv .venv
+   .venv\Scripts\pip install -r requirements.txt
+   ```
+3. **Start the application:**
+   ```bat
+   .venv\Scripts\uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload
+   ```
+   *(Or simply double-click **`run_windows.bat`** — it automates steps 2 and 3.)*
 
+### Already Installed? (1-Line Start)
 ```bat
-.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload
+.venv\Scripts\uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload
 ```
 
-Or simply double-click **`run_windows.bat`** (on first run, it automatically creates `.venv`, installs dependencies, and starts the server).
-
-### Option 2: Fresh Setup via CMD (if `.venv` does not exist yet)
-```bat
-python -m venv .venv && .venv\Scripts\pip install -r requirements.txt && .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload
-```
-
-### Option 3: Linux / macOS
+### Linux / macOS
 ```bash
 ./run_linux_mac.sh
 ```
