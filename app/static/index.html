@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DB Compare Studio</title>
+  <link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">
+        <div class="logo">▤</div>
+        <div>DB Compare<br><small>STUDIO</small></div>
+      </div>
+      <nav>
+        <a class="active" data-tab="compareView">▣ &nbsp; Compare Databases</a>
+        <a data-tab="jsonView">{} &nbsp; JSON Formatter</a>
+      </nav>
+      <div class="sidefoot">● Ready to compare<br><small>Multi-DB · Local</small></div>
+    </aside>
+
+    <main>
+      <header>
+        <span>Database Comparison Workspace</span>
+        <span class="tag">LOCAL · Multi-DB</span>
+      </header>
+
+      <div id="compareView" class="tabview">
+      <section class="hero">
+        <div>
+          <h1>Compare your databases</h1>
+          <p>Compare MySQL, PostgreSQL, Oracle, SQL Server, SQLite, or MongoDB exports — same engine or cross-database.</p>
+        </div>
+      </section>
+
+      <section class="modebar">
+        <div class="modetitle">Comparison Mode</div>
+        <div class="modechoices">
+          <label class="modeopt">
+            <input type="radio" name="compareMode" value="same" checked>
+            <span><strong>Same Database</strong><small>Strict schema &amp; data match (e.g. MySQL ↔ MySQL)</small></span>
+          </label>
+          <label class="modeopt">
+            <input type="radio" name="compareMode" value="cross">
+            <span><strong>Cross-Database</strong><small>Canonical type mapping &amp; case-insensitive names (e.g. MySQL ↔ PostgreSQL)</small></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="uploadgrid">
+        <div class="uploadcard source">
+          <div class="cardhead">
+            <div>
+              <h3>① Source Database</h3>
+              <p class="muted">Main / original export</p>
+            </div>
+            <select id="sourceDb" class="dbselect" aria-label="Source database type">
+              <option value="mysql" selected>MySQL (.sql)</option>
+              <option value="postgres">PostgreSQL (.sql)</option>
+              <option value="oracle">Oracle (.sql)</option>
+              <option value="tsql">SQL Server (.sql)</option>
+              <option value="sqlite">SQLite (.sql)</option>
+              <option value="mongodb">MongoDB (.json / .ndjson)</option>
+            </select>
+          </div>
+          <div class="uploadchoices">
+            <label class="drop">
+              <span class="big">⬆</span>
+              <strong>Choose files or ZIP</strong>
+              <small>SQL, JSON, or ZIP archive</small>
+              <input id="source" type="file" accept=".sql,.json,.ndjson,.zip" multiple>
+            </label>
+            <label class="drop folder">
+              <span class="big">📁</span>
+              <strong>Choose source folder</strong>
+              <small>Select a folder with exports</small>
+              <input id="sourceFolder" type="file" webkitdirectory directory multiple>
+            </label>
+          </div>
+          <div id="sourceName" class="filename">No source selected</div>
+        </div>
+
+        <div class="uploadcard target">
+          <div class="cardhead">
+            <div>
+              <h3>② Target Database</h3>
+              <p class="muted">Database to compare against</p>
+            </div>
+            <select id="targetDb" class="dbselect" aria-label="Target database type" disabled>
+              <option value="mysql" selected>MySQL (.sql)</option>
+              <option value="postgres">PostgreSQL (.sql)</option>
+              <option value="oracle">Oracle (.sql)</option>
+              <option value="tsql">SQL Server (.sql)</option>
+              <option value="sqlite">SQLite (.sql)</option>
+              <option value="mongodb">MongoDB (.json / .ndjson)</option>
+            </select>
+          </div>
+          <div class="uploadchoices">
+            <label class="drop">
+              <span class="big">⬆</span>
+              <strong>Choose files or ZIP</strong>
+              <small>SQL, JSON, or ZIP archive</small>
+              <input id="target" type="file" accept=".sql,.json,.ndjson,.zip" multiple>
+            </label>
+            <label class="drop folder">
+              <span class="big">📁</span>
+              <strong>Choose target folder</strong>
+              <small>Select a folder with exports</small>
+              <input id="targetFolder" type="file" webkitdirectory directory multiple>
+            </label>
+          </div>
+          <div id="targetName" class="filename">No target selected</div>
+        </div>
+      </section>
+
+      <section class="options">
+        <h3>Comparison options</h3>
+        <div class="optrow">
+          <span>Schema comparison</span>
+          <span class="pill green">Enabled</span>
+          <span class="muted">Tables / Collections · Columns · Types · Primary Keys</span>
+        </div>
+        <div class="optrow">
+          <span>Data comparison</span>
+          <span class="pill blue">INSERT / JSON</span>
+          <span class="muted">Row signatures / document counts</span>
+        </div>
+        <p class="muted small" style="margin-top: 12px;">All SQL and JSON/ZIP exports are processed locally in memory without connecting to live databases.</p>
+        <button id="compare" class="primary">Compare databases →</button>
+      </section>
+
+      <div id="loading" class="loading hidden">Parsing exports and comparing…</div>
+      <div id="results"></div>
+      </div>
+
+      <div id="jsonView" class="tabview hidden">
+        <section class="hero">
+          <div>
+            <h1>JSON Formatter &amp; Validator</h1>
+            <p>Paste or type raw JSON data to automatically validate, beautify, and highlight it.</p>
+          </div>
+        </section>
+
+        <section class="json-card">
+          <div class="json-toolbar">
+            <div class="json-actions">
+              <button type="button" id="jsonFormatBtn" class="jbtn primary-sm">Format / Beautify</button>
+              <button type="button" id="jsonMinifyBtn" class="jbtn">Minify</button>
+              <button type="button" id="jsonSampleBtn" class="jbtn">Load Sample</button>
+              <button type="button" id="jsonCopyBtn" class="jbtn">Copy Output</button>
+              <button type="button" id="jsonClearBtn" class="jbtn">Clear</button>
+              <select id="jsonIndent" class="dbselect" aria-label="Indentation">
+                <option value="2" selected>2 spaces</option>
+                <option value="4">4 spaces</option>
+                <option value="tab">Tab</option>
+              </select>
+            </div>
+            <span id="jsonStatus" class="json-status">Ready — enter JSON</span>
+          </div>
+
+          <div class="json-grid">
+            <div class="json-pane">
+              <label for="jsonInput">Raw JSON Input</label>
+              <textarea id="jsonInput" spellcheck="false" placeholder='Paste or type JSON here, e.g. {"id":1,"name":"Alice","roles":["admin","user"]}'></textarea>
+            </div>
+            <div class="json-pane">
+              <label>Formatted Output</label>
+              <pre id="jsonOutput" class="json-output"><span class="muted">Formatted JSON will appear here…</span></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>DB Compare Studio · Local file processing · Exports are not saved by this app</footer>
+    </main>
+  </div>
+  <script type="module" src="/static/js/main.js?v=5"></script>
+</body>
+</html>
