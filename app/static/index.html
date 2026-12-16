@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DB Compare Studio</title>
-  <link rel="stylesheet" href="/static/style.css?v=4">
+  <link rel="stylesheet" href="/static/style.css?v=6">
 </head>
 <body>
   <div class="layout">
@@ -16,6 +16,7 @@
       <nav>
         <a class="active" data-tab="compareView">▣ &nbsp; Compare Databases</a>
         <a data-tab="jsonView">{} &nbsp; JSON Formatter</a>
+        <a data-tab="jsonCompareView">⇄ &nbsp; Compare JSON</a>
       </nav>
       <div class="sidefoot">● Ready to compare<br><small>Multi-DB · Local</small></div>
     </aside>
@@ -172,9 +173,43 @@
         </section>
       </div>
 
+      <div id="jsonCompareView" class="tabview hidden">
+        <section class="hero">
+          <div>
+            <h1>Compare JSON Data</h1>
+            <p>Paste Old JSON and New JSON to compare every field and view Matched vs. Not Matched data in tables below.</p>
+          </div>
+        </section>
+
+        <section class="json-card">
+          <div class="json-toolbar">
+            <div class="json-actions">
+              <button type="button" id="jsonCompareBtn" class="jbtn primary-sm">Compare JSON →</button>
+              <button type="button" id="jsonCompareFormatBtn" class="jbtn">Format Both</button>
+              <button type="button" id="jsonCompareSampleBtn" class="jbtn">Load Sample</button>
+              <button type="button" id="jsonCompareClearBtn" class="jbtn">Clear</button>
+            </div>
+            <span id="jsonCompareStatus" class="json-status">Ready — paste Old &amp; New JSON</span>
+          </div>
+
+          <div class="json-grid">
+            <div class="json-pane">
+              <label for="jsonOldInput">Old JSON Data</label>
+              <textarea id="jsonOldInput" class="json-textarea" spellcheck="false" placeholder='Paste Old JSON here, e.g. {"id":1,"name":"Alice","email":"old@example.com"}'></textarea>
+            </div>
+            <div class="json-pane">
+              <label for="jsonNewInput">New JSON Data</label>
+              <textarea id="jsonNewInput" class="json-textarea" spellcheck="false" placeholder='Paste New JSON here, e.g. {"id":1,"name":"Alice","email":"new@example.com"}'></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div id="jsonCompareResults"></div>
+      </div>
+
       <footer>DB Compare Studio · Local file processing · Exports are not saved by this app</footer>
     </main>
   </div>
-  <script type="module" src="/static/js/main.js?v=5"></script>
+  <script type="module" src="/static/js/main.js?v=6"></script>
 </body>
 </html>

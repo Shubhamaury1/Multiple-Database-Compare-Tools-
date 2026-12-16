@@ -1,5 +1,6 @@
 import { renderComparisonReport } from './compare_view.js';
 import { initJsonFormatter } from './json_formatter.js';
+import { initJsonCompare } from './json_compare.js';
 
 const s = document.querySelector('#source');
 const t = document.querySelector('#target');
@@ -124,3 +125,4 @@ btn.onclick = async () => {
 };
 
 initJsonFormatter();
+initJsonCompare();

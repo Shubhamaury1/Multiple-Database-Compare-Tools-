@@ -696,7 +696,7 @@ nav a.active {
                         margin-bottom: 8px;
                     }
 
-                    #jsonInput, .json-output {
+                    #jsonInput, .json-output, .json-textarea {
                         width: 100%;
                         height: 480px;
                         margin: 0;
@@ -708,16 +708,29 @@ nav a.active {
                         line-height: 1.55;
                     }
 
-                    #jsonInput {
+                    #jsonInput, .json-textarea {
                         resize: vertical;
                         background: #f8fafc;
                         color: #0f172a;
                         outline: none;
                     }
 
-                    #jsonInput:focus {
+                    #jsonInput:focus, .json-textarea:focus {
                         border-color: #2563eb;
                         background: #ffffff;
+                    }
+
+                    .json-textarea {
+                        height: 360px;
+                    }
+
+                    .json-cell {
+                        background: #f1f5f9;
+                        padding: 2px 6px;
+                        border-radius: 5px;
+                        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                        font-size: 12px;
+                        word-break: break-word;
                     }
 
                     .json-output {
